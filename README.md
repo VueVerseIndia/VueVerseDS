@@ -1,96 +1,74 @@
-# VueVerse Open Source
+# vue-verse-ds
 
-**VueVerse Open Source** is a community-driven initiative under **VueVerse**, focused on building, sharing, and maintaining open-source projects around **Vue.js and its ecosystem**.
+Vue 3 design system components.
 
-This repository is a place where developers—beginners to experts—can **learn by building**, **contribute confidently**, and **grow together**.
+## Install
 
----
+```bash
+npm install vue-verse-ds
+```
 
-## Why VueVerse Open Source?
+Or from a GitHub tag:
 
-- Make Vue.js learning **free and accessible**
-- Encourage **real-world open-source contributions**
-- Share **practical examples, tools, and experiments**
-- Build a **beginner-friendly and inclusive open-source space**
+```bash
+npm install github:YOUR_USERNAME/VueVerseDS#v0.1.0
+```
 
-We believe **community-led open source** is the best way to grow the Vue ecosystem.
+## Usage
 
----
+```ts
+// main.ts — once for the whole app
+import "vue-verse-ds/style.css";
+```
 
-## What You’ll Find Here
+```vue
+<script setup lang="ts">
+import { VVButton, VVBtnType, VVBtnSize } from "vue-verse-ds";
+</script>
 
-🔹 Vue.js examples & mini-projects  
-🔹 Reusable components & utilities  
-🔹 Learning resources & best practices  
-🔹 Experiments with Vue, Vite, Pinia, Vitest, and more  
-🔹 Community-driven ideas and demos  
+<template>
+  <VVButton :type="VVBtnType.Primary" :size="VVBtnSize.Medium" label="Save" />
+</template>
+```
 
-> This repository will continuously evolve with the community 🚀
+## Peer dependency
 
----
+- `vue` `^3.5.0`
 
-## Tech Stack
+## CI/CD & versioning
 
-- Vue.js (Vue 3)
-- Vite
-- Pinia
-- Vitest
-- TypeScript (where applicable)
+GitHub Actions workflows live in `.github/workflows/`:
 
----
+| Workflow | When | What |
+|---|---|---|
+| `ci.yml` | PR / push to main | type-check + build |
+| `release.yml` | Manual (Actions → Release → Run) | bump version, tag, GitHub Release, npm publish |
+| `publish-tag.yml` | Push tag `v*.*.*` | build + npm publish |
 
-We ❤️ contributors!
+### One-time setup
 
-### Steps to contribute:
-1. Fork this repository
-2. Create a new branch (`feature/your-feature-name`)
-3. Make your changes
-4. Commit with a clear and meaningful message
-5. Open a Pull Request
+1. Push this repo to GitHub
+2. Repo → **Settings** → **Secrets and variables** → **Actions**
+3. Add secret: `NPM_TOKEN` = npm granular token (Read and write + Bypass 2FA)
 
-> New to open source? No worries — VueVerse is beginner-friendly 🙌
+### Release a new version
 
----
+1. GitHub → **Actions** → **Release** → **Run workflow**
+2. Choose bump:
+   - `patch` → `0.1.0` → `0.1.1` (bug fixes)
+   - `minor` → `0.1.0` → `0.2.0` (new features)
+   - `major` → `0.1.0` → `1.0.0` (breaking changes)
+3. Workflow will:
+   - update `package.json` version
+   - create git tag `vX.Y.Z`
+   - create GitHub Release
+   - publish to npm (if `publish_npm` is true)
 
-## Who Can Contribute?
+### Manual tag publish
 
-- Beginners learning Vue.js
-- Frontend developers
-- Open-source enthusiasts
-- Anyone curious about Vue and modern frontend development
+```bash
+npm version patch -m "chore(release): %s"
+git push && git push --tags
+```
 
-**Everyone is welcome.**
-
----
-
-## Community Guidelines
-
-- Be respectful and inclusive
-- Keep discussions constructive
-- Follow VueVerse community values
-- Help others learn and grow
-
----
-
-## Connect With VueVerse
-
-- 🔗 LinkedIn: https://www.linkedin.com/company/vueversehyderabad/
-- 🌐 Company Website: https://vueverse.in/
-- 💬 Community Meetups, Talks & Workshops: VueVerse
-- ⭐ Star this repository if you find it useful
-
----
-
-## Maintained By
-
-**VueVerse Community**  
-Founded by **Revanth Kumar Patha**
-- 🔗 LinkedIn: https://www.linkedin.com/in/revanth-kumar-patha-9246841a0/
-
-> Learn. Build. Share. Vue. 💚
-
----
-
-## License
-
-This project is open-source and available under the **MIT License**.
+That triggers `publish-tag.yml`.
